@@ -1,0 +1,14 @@
+# Core Computer Vision & Inference
+opencv-python
+numpy
+onnxruntime
+
+# Fast Vector Search & Math
+# faiss-cpu
+scipy
+
+# Backend REST API
+fastapi
+uvicorn
+python-multipart
+pydantic
