@@ -1,4 +1,5 @@
 import cv2
+import os
 import numpy as np
 import onnxruntime as ort
 import supervision as sv
@@ -17,7 +18,17 @@ class PersonTracker:
         self.nms_threshold = nms_threshold
         self.input_size = input_size
 
-        self.session = ort.InferenceSession(model_path, providers=["CPUExecutionProvider"])
+        sess_options = ort.SessionOptions()
+        sess_options.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
+        sess_options.intra_op_num_threads = max(1, (os.cpu_count() or 4) // 2)
+        sess_options.enable_mem_pattern = False
+
+        self.session = ort.InferenceSession(
+            model_path,
+            sess_options=sess_options,
+            providers=["DmlExecutionProvider", "CPUExecutionProvider"],
+        )
+
         self.input_name = self.session.get_inputs()[0].name
         self.tracker = ByteTrackTracker(
             lost_track_buffer=60,

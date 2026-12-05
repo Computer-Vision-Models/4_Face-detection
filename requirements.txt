@@ -2,7 +2,7 @@
 opencv-python
 numpy
 pandas
-onnxruntime
+onnxruntime-directml
 supervision
 
 # Fast Vector Search & Math
