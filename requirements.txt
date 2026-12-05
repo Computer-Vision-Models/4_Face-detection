@@ -3,10 +3,12 @@ opencv-python
 numpy
 pandas
 onnxruntime
+supervision
 
 # Fast Vector Search & Math
 # faiss-cpu
 scipy
+trackers
 
 # Backend REST API
 fastapi
