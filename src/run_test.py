@@ -4,16 +4,16 @@ from face_engine import FaceEngine
 from event_logger import EventLogger
 
 COLORS = {
-    "known": (0, 255, 0),      # Green
-    "blacklist": (0, 0, 255),  # Red
-    "unknown": (0, 255, 255),  # Yellow
+    "known": (0, 255, 0),      
+    "blacklist": (0, 0, 255),  
+    "unknown": (0, 255, 255),  
 }
 
 def main():
     # Pass a video path or RTSP URL as an argument, or default to webcam (0)
     # Usage: python src/run_test.py [source] [camera_id]
     source = sys.argv[1] if len(sys.argv) > 1 else 0
-    camera_id = sys.argv[2] if len(sys.argv) > 2 else "GATE_1"
+    camera_id = sys.argv[2] if len(sys.argv) > 2 else "Main_Gate"
 
     if isinstance(source, str) and source.isdigit():
         source = int(source)
@@ -53,7 +53,6 @@ def main():
             if category in ("known", "blacklist"):
                 to_log.append((name, category, score))
 
-        # Log after drawing boxes so the saved snapshot includes the bounding box + label
         for name, category, score in to_log:
             logger.log_detection(frame, name, category, camera_id, score)
 

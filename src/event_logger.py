@@ -7,20 +7,19 @@ import numpy as np
 
 
 class EventLogger:
-    def __init__(
-        self,
-        db_path: str = "data/events.db",
-        snapshot_dir: str = "data/snapshots",
-        cooldown_seconds: float = 10.0,
-    ):
+
+    def __init__(self, db_path: str = "data/events.db", snapshot_dir: str = "data/snapshots", cooldown_seconds: float = 10.0,):
         self.db_path = Path(db_path)
         self.snapshot_dir = Path(snapshot_dir)
         self.snapshot_dir.mkdir(parents=True, exist_ok=True)
         self.cooldown_seconds = cooldown_seconds
 
-        # Tracks last logged time per (camera_id, person_name)
+        # Tracks last logged time as per (camera_id, person_name)
         self._last_logged: dict[tuple[str, str], float] = {}
         self._init_db()
+
+
+
 
     def _init_db(self):
         with sqlite3.connect(self.db_path) as conn:
@@ -39,17 +38,16 @@ class EventLogger:
             )
             conn.execute(
                 "CREATE INDEX IF NOT EXISTS idx_events_search ON events (person_name, timestamp)"
-            )
+            ) # Indexing for faster searches
 
-    def log_detection(
-        self,
-        frame: np.ndarray,
-        person_name: str,
-        category: str,
-        camera_id: str,
-        confidence: float,
-    ) -> bool:
+
+
+
+
+    def log_detection(self, frame: np.ndarray, person_name: str, category: str, camera_id: str, confidence: float) -> bool:
+
         """Logs a detection and saves a snapshot if outside the cooldown window."""
+
         now = time.time()
         key = (camera_id, person_name)
 
@@ -74,18 +72,18 @@ class EventLogger:
                 (person_name, category, camera_id, round(confidence, 4), iso_ts, str(snapshot_path)),
             )
 
-        prefix = "🚨 BLACKLIST ALERT" if category == "blacklist" else "✅ LOGGED"
+        prefix = "!! BLACKLIST ALERT !!" if category == "blacklist" else "LOGGED !"
         print(f"[{iso_ts}] {prefix}: {person_name} on {camera_id} (conf: {confidence:.2f})")
         return True
 
-    def search_events(
-        self,
-        person_name: str | None = None,
-        start_time: str | None = None,
-        end_time: str | None = None,
-        min_confidence: float = 0.0,
-    ) -> list[dict]:
+
+
+
+
+    def search_events(self, person_name: str | None = None, start_time: str | None = None, end_time: str | None = None, min_confidence: float = 0.0) -> list[dict]:
+
         """Queries logged events by person, ISO-8601 date range, and confidence."""
+        
         query = "SELECT id, person_name, category, camera_id, confidence, timestamp, snapshot_path FROM events WHERE confidence >= ?"
         params: list = [min_confidence]
 

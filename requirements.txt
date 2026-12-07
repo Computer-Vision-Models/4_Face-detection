@@ -1,17 +1,24 @@
-# Core Computer Vision & Inference
+
 opencv-python
 numpy
 pandas
 onnxruntime-directml
 supervision
 
-# Fast Vector Search & Math
+
 # faiss-cpu
 scipy
 trackers
 
-# Backend REST API
+# for REST API  (Wasn't sure if this was needed, but its for the FastAPI backend)
 fastapi
 uvicorn
 python-multipart
 pydantic
+
+
+# required models
+
+# face_detection_yunet_2023mar.onnx
+# face_recognition_sface_2021dec.onnx
+# object_detection_yolox_2022nov.onnx
